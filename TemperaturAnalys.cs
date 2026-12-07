@@ -2,66 +2,109 @@ namespace GIK299_L2_Labbgrupp25;
 
 public class TemperaturAnalys
 {
- private double[] temperaturer = new double[31];
+    private double[] temperaturer = new double[31];
 
- public TemperaturAnalys()
- {
-  FyllArrayMedData();
- }
+    public TemperaturAnalys()
+    {
+        FyllArrayMedData();
+    }
 
-private void FyllArrayMedData()
- {
-  Random slump = new Random();
-  for (int i = 0; i < temperaturer.Length; i++)
-  {
-   temperaturer[i] = Math.Round(slump.NextDouble() * 15 + 10, 1);
-  }
- }
-public void SkrivUtAlladagar()
-{
-  Console.WriteLine("--- Temperatur i maj ---");
-  for (int i = 0; i < temperaturer.Length; i++)
-  {
-   int dag = i + 1;
-   Console.WriteLine($"Dag {dag}: {temperaturer[i]} grader");
-  }
+    private void FyllArrayMedData()
+    {
+        Random slump = new Random();
+        for (int i = 0; i < temperaturer.Length; i++)
+        {
+            temperaturer[i] = Math.Round(slump.NextDouble() * 15 + 10, 1);
+        }
+    }
+    public void SkrivUtAlladagar()
+    {
+        Console.WriteLine("--- Temperatur i maj ---");
+        for (int i = 0; i < temperaturer.Length; i++)
+        {
+            int dag = i + 1;
+            Console.WriteLine($"Dag {dag}: {temperaturer[i]} grader");
+        }
+    }
+
+    public double BeraknaMedeltemperatur()
+    {
+        double summa = 0;
+        for (int i = 0; i < temperaturer.Length; i++)
+        {
+            summa += temperaturer[i];
+        }
+        double medel = summa / temperaturer.Length;
+        return medel;
+    }
+
+    private double HittaMaxTemperatur()
+    {
+        double max = temperaturer[0];
+        for (int i = 1; i < temperaturer.Length; i++)
+        {
+            if (temperaturer[i] > max)
+            {
+                max = temperaturer[i];
+            }
+        }
+        return max;
+    }
+
+    private double HittaMinTemperatur()
+    {
+        double min = temperaturer[0];
+        for (int i = 1; i < temperaturer.Length; i++)
+        {
+            if (temperaturer[i] < min)
+            {
+                min = temperaturer[i];
+            }
+        }
+        return min;
+    }
+    public void SkrivUtMaxTemperatur()
+    {
+        double maxTemp = HittaMaxTemperatur();
+        Console.Write($"Högsta temperatur i maj: {maxTemp} grader (Dag: ");
+        for (int i = 0; i < temperaturer.Length; i++)
+        {
+            if (temperaturer[i] == maxTemp)
+            {
+                Console.Write($"{i + 1} ");
+            }
+        }
+        Console.WriteLine(")");
+    }
+
+    public void SkrivUtMinTemperatur()
+    {
+        double minTemp = HittaMinTemperatur();
+        Console.Write($"Lägsta temperatur i maj: {minTemp} grader (Dag: ");
+        for (int i = 0; i < temperaturer.Length; i++)
+        {
+            if (temperaturer[i] == minTemp)
+            {
+                Console.Write($"{i + 1} ");
+            }
+        }
+        Console.WriteLine(")");
+    }
+    public double BeraknaMediantemperatur()
+    {
+        double[] kopia = new double[temperaturer.Length];
+        Array.Copy(temperaturer, kopia, temperaturer.Length);
+        Array.Sort(kopia);
+        
+        int mitten = kopia.Length / 2;
+        
+        if (kopia.Length % 2 != 0)
+        {
+            return kopia[mitten];
+        }
+        else
+        {
+            return (kopia[mitten - 1] + kopia[mitten]) / 2.0;
+        }
+    }
 }
-
-public double BeraknaMedeltemperatur()
-{
- double summa = 0;
- for (int i = 0; i < temperaturer.Length; i++)
- {
-  summa += temperaturer[i];
- }
- double medel = summa / temperaturer.Length;
- return medel;
-}
-
-public double HittMaxTemperatur()
-{
- double max = temperaturer[0];
- for (int i = 1; i < temperaturer.Length; i++)
- {
-  if (temperaturer[i] > max)
-  {
-   max = temperaturer[i];
-  }
- }
- return max;
-}
-
-public double HittaminTemperatur()
-{
- double min = temperaturer[0];
- for (int i = 1; i < temperaturer.Length; i++)
- {
-  if (temperaturer[i] < min)
-  {
-   min = temperaturer[i];
-  }
- }
- return min;
-}
-}
-
