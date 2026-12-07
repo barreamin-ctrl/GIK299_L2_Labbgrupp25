@@ -50,5 +50,18 @@ public double HittMaxTemperatur()
  }
  return max;
 }
+
+public double HittaminTemperatur()
+{
+ double min = temperaturer[0];
+ for (int i = 1; i < temperaturer.Length; i++)
+ {
+  if (temperaturer[i] < min)
+  {
+   min = temperaturer[i];
+  }
+ }
+ return min;
+}
 }
 

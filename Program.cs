@@ -14,7 +14,11 @@ class Program
 
         double maxTemp = analys.HittMaxTemperatur();
         Console.WriteLine($"Högsta temperatur i maj: {maxTemp} grader");
+
+        double minTemp = analys.HittaminTemperatur();
+        Console.WriteLine($"Lägsta temperatur i maj: {minTemp} grader");
     }
 }
 
+ 
  
