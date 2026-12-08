@@ -2,6 +2,7 @@
 
 namespace GIK299_L2_Labbgrupp25;
 
+// Starpunkt som skapar analysklassen och kör programmets menyer/utskrifter
 class Program
 {
     static void Main(string[] args)
@@ -18,11 +19,13 @@ class Program
         double medianTemp = analys.BeraknaMediantemperatur();
         Console.WriteLine($"Mediantemperatur i maj: {medianTemp:F1} grader");
 
+        // Allt annat än "F" (t.ex. "S" eller tom tryckning) ger stigande ordning
         Console.Write("\nSortera temperaturerna stigande (S) eller fallande (F)? ");
         string val = Console.ReadLine()?.Trim().ToUpper() ?? "S";
         bool stigande = val != "F";
         analys.SkrivUtSorteradeTemperaturer(stigande);
 
+        // TryParse förhindrar krasch om användaren skriver text i stället för ett tal
         Console.Write("\nAnge ett tröskelvärde i grader: ");
         double troskel;
         while (!double.TryParse(Console.ReadLine(), out troskel))
@@ -30,6 +33,8 @@ class Program
             Console.Write("Ogiltigt tal, Försök igen (t.ex 18,5): ");
         }
         analys.FiltreraOverTroskelvarde(troskel);
+        
+        // Validerar både att inmatningen är ett heltal och att dagen finns i maj (1-31)
         Console.Write("\nAnge en dag i maj (1-31): ");
         int dag;
         while (!int.TryParse(Console.ReadLine(), out dag) || dag < 1 || dag > 31)
