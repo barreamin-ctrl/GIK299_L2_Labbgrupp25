@@ -30,6 +30,13 @@ class Program
             Console.Write("Ogiltigt tal, Försök igen (t.ex 18,5): ");
         }
         analys.FiltreraOverTroskelvarde(troskel);
+        Console.Write("\nAnge en dag i maj (1-31): ");
+        int dag;
+        while (!int.TryParse(Console.ReadLine(), out dag) || dag < 1 || dag > 31)
+        {
+            Console.Write("Feöaktig dag. Ange ett heltal mellan 1 och 31: ");
+        }
+        analys.VisaDagInfo(dag);
     }
 }
 
