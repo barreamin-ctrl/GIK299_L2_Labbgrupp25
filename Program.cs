@@ -34,9 +34,12 @@ class Program
         int dag;
         while (!int.TryParse(Console.ReadLine(), out dag) || dag < 1 || dag > 31)
         {
-            Console.Write("Feöaktig dag. Ange ett heltal mellan 1 och 31: ");
+            Console.Write("Felaktig dag. Ange ett heltal mellan 1 och 31: ");
         }
         analys.VisaDagInfo(dag);
+
+        analys.SkrivUtVanligasteTemperaturer();
+    
     }
 }
 

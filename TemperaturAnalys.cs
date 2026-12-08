@@ -120,9 +120,9 @@ public class TemperaturAnalys
         {
             dagar[i] = i + 1;
         }
-        Array.Sort(dagar);
+        Array.Sort(kopia,dagar);
 
-        if (stigande)
+        if (!stigande)
         {
             Array.Reverse(kopia);
             Array.Reverse(dagar);
@@ -175,7 +175,62 @@ public class TemperaturAnalys
         {
             Console.WriteLine("Dagen efter: Ingen (det är 31 maj)");
         }
+    }
+       public void SkrivUtVanligasteTemperaturer()
+    {
+        int maxAntal = 0;
 
+        for (int i = 0; i < temperaturer.Length; i++)
+        {
+            int antal = 0;
+            for (int j = 0; j < temperaturer.Length; j++)
+            {
+                if (temperaturer[j] == temperaturer[i])
+                {
+                    antal++;
+                }
+            }
+            if (antal > maxAntal)
+            {
+                maxAntal = antal;
+            }
+        }
+
+        if (maxAntal <= 1)
+        {
+            Console.WriteLine("\nVanligaste temperaturer: Alla temperaturer i maj är unika.");
+            return;
+        }
+
+        Console.Write($"\nVanligaste temperatur /({maxAntal} dagar): ");
+        for (int i = 0; i < temperaturer.Length; i++)
+        {
+            bool redanUtskriven = false;
+            for (int k = 0; k < i; k++)
+            {
+                if (temperaturer[k] == temperaturer[i])
+                {
+                    redanUtskriven = true;
+                    break;
+                }
+            }
+            if (!redanUtskriven)
+            {
+                int antal = 0;
+                for (int j = 0; j < temperaturer.Length; j++)
+                {
+                    if (temperaturer[j] == temperaturer[i])
+                    {
+                        antal++;
+                    }
+                }
+                if (antal == maxAntal)
+                {
+                    Console.Write($"{temperaturer[i]} grader ");
+                }
+            }
+        }
+        Console.WriteLine();
     }
 }
 
