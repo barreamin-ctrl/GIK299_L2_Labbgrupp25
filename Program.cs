@@ -17,6 +17,11 @@ class Program
 
         double medianTemp = analys.BeraknaMediantemperatur();
         Console.WriteLine($"Mediantemperatur i maj: {medianTemp:F1} grader");
+
+        Console.Write("\nSortera temperaturerna stigande (S) eller fallande (F)? ");
+        string val = Console.ReadLine()?.Trim().ToUpper() ?? "S";
+        bool stigande = val != "F";
+        analys.SkrivUtSorteradeTemperaturer(stigande);
     }
 }
 

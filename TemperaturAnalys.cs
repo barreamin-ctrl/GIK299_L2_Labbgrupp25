@@ -107,4 +107,30 @@ public class TemperaturAnalys
             return (kopia[mitten - 1] + kopia[mitten]) / 2.0;
         }
     }
+
+    public void SkrivUtSorteradeTemperaturer(bool stigande)
+    {
+        double[] kopia = new double[temperaturer.Length];
+        Array.Copy(temperaturer, kopia, temperaturer.Length);
+        
+        int[] dagar = new int[temperaturer.Length];
+        for (int i = 0; i < dagar.Length; i++)
+        {
+            dagar[i] = i + 1;
+        }
+        Array.Sort(dagar);
+
+        if (stigande)
+        {
+            Array.Reverse(kopia);
+            Array.Reverse(dagar);
+        }
+        
+        string ordning = stigande ? "stigande" : "fallande";
+        Console.WriteLine($"n--- Temperatur i {ordning} ordning ---");
+        for (int i = 0; i < kopia.Length; i++)
+        {
+            Console.WriteLine($"Dag {dagar[i]}: {kopia[i]} grader");
+        }
+    }
 }
