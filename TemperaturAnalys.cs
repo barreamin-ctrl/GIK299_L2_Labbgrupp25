@@ -1,3 +1,5 @@
+using System.Security.Cryptography.X509Certificates;
+
 namespace GIK299_L2_Labbgrupp25;
 
 public class TemperaturAnalys
@@ -149,6 +151,31 @@ public class TemperaturAnalys
         {
             Console.WriteLine("Inga dagar översteg träskelvärdet.");
         }
+    }
+    public void VisaDagInfo(int dag)
+    {
+        int index = dag - 1;
+        Console.WriteLine($"n--- Info för {dag} maj ---");
+        Console.WriteLine($"Vald dag {dag} maj): {temperaturer[index]} grader");
+
+        if (index > 0)
+        {
+            Console.WriteLine($"Dagen före ({dag - 1} maj): {temperaturer[index - 1]} grader");
+        }
+        else
+        {
+            Console.WriteLine("Dagen före: Ingen (det är 1 maj).");
+        }
+
+        if (index < temperaturer.Length - 1)
+        {
+            Console.WriteLine($"Dagen efter ({dag + 1} maj): {temperaturer[index + 1]} grader");
+        }
+        else
+        {
+            Console.WriteLine("Dagen efter: Ingen (det är 31 maj)");
+        }
+
     }
 }
 
