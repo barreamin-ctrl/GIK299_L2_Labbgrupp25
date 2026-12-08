@@ -12,11 +12,11 @@ class Program
         double medelTemp = analys.BeraknaMedeltemperatur();
         Console.WriteLine($"\nMedeltemperatur i maj: {medelTemp:F1} grader");
 
-        double maxTemp = analys.HittMaxTemperatur();
-        Console.WriteLine($"Högsta temperatur i maj: {maxTemp} grader");
+        analys.SkrivUtMaxTemperatur();
+        analys.SkrivUtMinTemperatur();
 
-        double minTemp = analys.HittaminTemperatur();
-        Console.WriteLine($"Lägsta temperatur i maj: {minTemp} grader");
+        double medianTemp = analys.BeraknaMediantemperatur();
+        Console.WriteLine($"Mediantemperatur i maj: {medianTemp:F1} grader");
     }
 }
 
