@@ -95,9 +95,9 @@ public class TemperaturAnalys
         double[] kopia = new double[temperaturer.Length];
         Array.Copy(temperaturer, kopia, temperaturer.Length);
         Array.Sort(kopia);
-        
+
         int mitten = kopia.Length / 2;
-        
+
         if (kopia.Length % 2 != 0)
         {
             return kopia[mitten];
@@ -112,7 +112,7 @@ public class TemperaturAnalys
     {
         double[] kopia = new double[temperaturer.Length];
         Array.Copy(temperaturer, kopia, temperaturer.Length);
-        
+
         int[] dagar = new int[temperaturer.Length];
         for (int i = 0; i < dagar.Length; i++)
         {
@@ -125,7 +125,7 @@ public class TemperaturAnalys
             Array.Reverse(kopia);
             Array.Reverse(dagar);
         }
-        
+
         string ordning = stigande ? "stigande" : "fallande";
         Console.WriteLine($"n--- Temperatur i {ordning} ordning ---");
         for (int i = 0; i < kopia.Length; i++)
@@ -133,4 +133,27 @@ public class TemperaturAnalys
             Console.WriteLine($"Dag {dagar[i]}: {kopia[i]} grader");
         }
     }
+    public void FiltreraOverTroskelvarde(double troskel)
+    {
+        Console.WriteLine($"\n--- Dagar varmare än {troskel} grader ---");
+        bool hittad = false;
+        for (int i = 0; i < temperaturer.Length; i++)
+        {
+            if (temperaturer[i] > troskel)
+            {
+                Console.WriteLine($"Dag {i + 1}: {temperaturer[i]} grader");
+                hittad = true;
+            }
+        }
+        if (!hittad)
+        {
+            Console.WriteLine("Inga dagar översteg träskelvärdet.");
+        }
+    }
 }
+
+    
+
+
+
+

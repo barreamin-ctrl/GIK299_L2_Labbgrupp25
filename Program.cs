@@ -22,6 +22,14 @@ class Program
         string val = Console.ReadLine()?.Trim().ToUpper() ?? "S";
         bool stigande = val != "F";
         analys.SkrivUtSorteradeTemperaturer(stigande);
+
+        Console.Write("\nAnge ett tröskelvärde i grader: ");
+        double troskel;
+        while (!double.TryParse(Console.ReadLine(), out troskel))
+        {
+            Console.Write("Ogiltigt tal, Försök igen (t.ex 18,5): ");
+        }
+        analys.FiltreraOverTroskelvarde(troskel);
     }
 }
 
