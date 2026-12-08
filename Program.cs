@@ -2,7 +2,7 @@
 
 namespace GIK299_L2_Labbgrupp25;
 
-// Starpunkt som skapar analysklassen och kör programmets menyer/utskrifter
+// Startpunkt som skapar analysklassen och kör programmets menyer/utskrifter
 class Program
 {
     static void Main(string[] args)
@@ -30,7 +30,7 @@ class Program
         double troskel;
         while (!double.TryParse(Console.ReadLine(), out troskel))
         {
-            Console.Write("Ogiltigt tal, Försök igen (t.ex 18,5): ");
+            Console.Write("Ogiltigt tal. Försök igen (t.ex 18,5): ");
         }
         analys.FiltreraOverTroskelvarde(troskel);
         

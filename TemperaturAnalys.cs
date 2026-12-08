@@ -1,3 +1,7 @@
+
+
+
+
 using System.Security.Cryptography.X509Certificates;
 
 namespace GIK299_L2_Labbgrupp25;
@@ -150,7 +154,7 @@ public class TemperaturAnalys
         }
 
         string ordning = stigande ? "stigande" : "fallande";
-        Console.WriteLine($"n--- Temperatur i {ordning} ordning ---");
+        Console.WriteLine($"\n--- Temperatur i {ordning} ordning ---");
         for (int i = 0; i < kopia.Length; i++)
         {
             Console.WriteLine($"Dag {dagar[i]}: {kopia[i]} grader");
@@ -172,7 +176,7 @@ public class TemperaturAnalys
         }
         if (!hittad)
         {
-            Console.WriteLine("Inga dagar översteg träskelvärdet.");
+            Console.WriteLine("Inga dagar översteg tröskelvärdet.");
         }
     }
     
@@ -180,8 +184,8 @@ public class TemperaturAnalys
     public void VisaDagInfo(int dag)
     {
         int index = dag - 1;
-        Console.WriteLine($"n--- Info för {dag} maj ---");
-        Console.WriteLine($"Vald dag {dag} maj): {temperaturer[index]} grader");
+        Console.WriteLine($"\n--- Info för {dag} maj ---");
+        Console.WriteLine($"Vald dag ({dag} maj): {temperaturer[index]} grader");
 
         // Första dagen i maj (index 0) har ingen föregående dag i månaden
         if (index > 0)
@@ -200,7 +204,7 @@ public class TemperaturAnalys
         }
         else
         {
-            Console.WriteLine("Dagen efter: Ingen (det är 31 maj)");
+            Console.WriteLine("Dagen efter: Ingen (det är 31 maj).");
         }
     }
     
@@ -232,7 +236,7 @@ public class TemperaturAnalys
             return;
         }
 
-        Console.Write($"\nVanligaste temperatur /({maxAntal} dagar): ");
+        Console.Write($"\nVanligaste temperatur ({maxAntal} dagar): ");
         for (int i = 0; i < temperaturer.Length; i++)
         {
             bool redanUtskriven = false;
